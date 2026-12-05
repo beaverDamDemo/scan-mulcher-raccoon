@@ -7,13 +7,34 @@
   </header>
 
   <section class="tractor-grid" aria-label="Elenco trattori">
-    @for (tractor of tractors; track tractor.id) {
+    @for (tractor of tractors; track tractor.id; let i = $index) {
     <article class="tractor-card">
-      <img [src]="tractor.image" [alt]="tractor.brand + ' ' + tractor.model" />
+      @if (tractor.imageSource) {
+      <img [src]="tractor.image" [alt]="tractor.brand + ' ' + tractor.model"
+        [attr.loading]="i === 0 ? 'eager' : 'lazy'" [attr.fetchpriority]="i === 0 ? 'high' : null"
+        decoding="async" />
+      } @else {
+      <div class="tractor-card-placeholder" role="img"
+        [attr.aria-label]="'Foto non disponibile per ' + tractor.brand + ' ' + tractor.model">
+        <span aria-hidden="true">🚜</span>
+        <p aria-hidden="true">Foto non ancora disponibile</p>
+      </div>
+      }
       <div class="tractor-card-content">
         <p class="tractor-brand">{{ tractor.brand }}</p>
         <h2>{{ tractor.model }}</h2>
         <p class="tractor-years">{{ tractor.years }}</p>
+        @if (tractor.imageSource && tractor.imageCredit && tractor.imageLicense) {
+        <p class="tractor-credit">
+          Foto di
+          <a [href]="tractor.imageSource" target="_blank" rel="noopener noreferrer">{{ tractor.imageCredit }}</a>
+          · @if (tractor.imageLicenseUrl) {
+          <a [href]="tractor.imageLicenseUrl" target="_blank" rel="noopener noreferrer">{{ tractor.imageLicense }}</a>
+          } @else {
+          <span>{{ tractor.imageLicense }}</span>
+          }
+        </p>
+        }
       </div>
     </article>
     }

@@ -1,40 +1,43 @@
 <app-page-header [title]="title"></app-page-header>
 
 <main
-  class="scan-shell min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_top,_rgba(186,230,253,0.45),_transparent_28%),linear-gradient(180deg,_#f8fafc_0%,_#fff7ed_48%,_#eff6ff_100%)] text-slate-950">
-  <section class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:gap-8 lg:px-8 lg:py-10">
+  class="scan-shell min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_top,_rgba(167,243,208,0.5),_transparent_34%),linear-gradient(180deg,_#f5fbf7_0%,_#edf5ef_100%)] text-slate-950">
+  <section class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:gap-8 lg:px-8 lg:py-10">
     <section
-      class="glass-panel overflow-hidden rounded-[2rem] border border-white/70 px-5 py-5 shadow-[0_30px_120px_rgba(15,23,42,0.12)] sm:px-6 sm:py-6">
+      class="glass-panel overflow-hidden rounded-[2rem] border border-emerald-100/90 bg-white/85 px-5 py-5 shadow-[0_24px_70px_rgba(20,83,45,0.09)] sm:px-7 sm:py-7">
       <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div class="min-w-0 max-w-3xl space-y-4">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
             <img ngSrc="/assets/images/tractor-outline.png" width="96" height="96" priority alt="Scan Mulcher logo"
-              class="h-20 w-20 shrink-0 rounded-2xl border border-white/70 bg-white/80 object-contain p-2 shadow-sm shadow-slate-950/10 sm:h-24 sm:w-24" />
+              class="h-20 w-20 shrink-0 rounded-2xl border border-emerald-100 bg-emerald-50 object-contain p-2 shadow-sm shadow-emerald-950/10 sm:h-24 sm:w-24" />
             <div class="min-w-0">
-              <p class="text-sm font-semibold uppercase tracking-[0.35em] text-sky-700">{{ title }}</p>
-              <p class="mt-1 text-sm text-slate-500">Scan labels, extract text, and save results.</p>
+              <p class="text-xs font-bold uppercase tracking-[0.24em] text-emerald-800">{{ title }}</p>
+              <p class="mt-1 text-sm text-slate-600">Scan labels, extract text, and save results.</p>
             </div>
           </div>
-          <div class="space-y-3">
-            <h2 class="max-w-2xl text-2xl leading-tight text-slate-950 sm:text-3xl font-serif">
+          <div>
+            <h2 class="max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl">
               Browser-first label scanning with OCR and swappable storage.
             </h2>
+            <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
+              Capture a product label and turn it into searchable, ready-to-save information.
+            </p>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3 lg:min-w-[22rem]">
-          <div class="rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-2">
+          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/70 px-4 py-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span aria-hidden="true" class="text-xl">📷</span>
                 <span class="sr-only">Scan State</span>
               </div>
-              <p class="text-sm font-semibold text-slate-900" [class.status-success]="state() === 'idle'">{{
+              <p class="text-right text-sm font-semibold text-slate-900" [class.status-success]="state() === 'idle'">{{
                 statusMessage() }}</p>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-2">
+          <div class="rounded-2xl border border-emerald-100 bg-emerald-50/70 px-3 py-3">
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-2">
                 <span aria-hidden="true" class="text-xl">☁️</span>
@@ -45,7 +48,7 @@
                 {{ storageConfigured() ? storageName : '⚠️ Token needed' }}
               </p>
               <button type="button"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-300 bg-white text-base text-slate-700 transition hover:border-slate-400 hover:text-slate-950"
+                class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-white text-base text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-50"
                 aria-label="Toggle token settings" aria-controls="dropbox-settings-panel"
                 [attr.aria-expanded]="!dropboxConfigured() || settingsOpen()" (click)="toggleSettingsOpen()">
                 ⚙
@@ -58,15 +61,17 @@
 
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
       <section
-        class="glass-panel rounded-[2rem] border border-white/70 p-5 shadow-[0_20px_80px_rgba(15,23,42,0.08)] sm:p-6">
+        class="glass-panel rounded-[2rem] border border-emerald-100 bg-white/90 p-5 shadow-[0_16px_50px_rgba(20,83,45,0.07)] sm:p-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.3em] text-orange-700">Capture</p>
+            <p class="text-xs font-bold uppercase tracking-[0.24em] text-emerald-700">Capture</p>
+            <h2 class="mt-2 text-xl font-semibold tracking-tight text-slate-950">Scan a label</h2>
+            <p class="mt-1 text-sm text-slate-600">Use your camera or choose an image to extract the details.</p>
           </div>
         </div>
 
         <div
-          class="capture-area mt-6 w-full min-w-0 overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+          class="capture-area mt-5 w-full min-w-0 overflow-hidden rounded-[1.75rem] border border-emerald-950/20 bg-emerald-950 shadow-[0_18px_40px_rgba(6,46,25,0.16)]"
           [class.capture-area-disabled]="!storageConfigured()" [attr.aria-disabled]="!storageConfigured()">
           <div class="relative aspect-[4/3] min-h-[14rem] w-full min-w-0 sm:min-h-80">
             <video #videoElement class="h-full w-full object-cover transition duration-300"
@@ -108,10 +113,10 @@
 
 
 
-          <div class="grid gap-3 border-t border-white/10 bg-slate-950/90 p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="grid gap-3 border-t border-white/10 bg-emerald-950/95 p-4 sm:grid-cols-2 lg:grid-cols-3">
             <button type="button"
               class="inline-flex items-center justify-center rounded-2xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed"
-              [class.bg-emerald-400]="state() === 'idle'" [class.text-slate-950]="state() === 'idle'"
+              [class.bg-emerald-400]="state() === 'idle'" [class.text-emerald-950]="state() === 'idle'"
               [class.bg-gray-300]="state() === 'camera-ready' || state() === 'starting-camera'"
               [class.text-slate-500]="state() === 'camera-ready' || state() === 'starting-camera'"
               (click)="startCamera()"
@@ -122,7 +127,7 @@
             <button type="button"
               class="inline-flex items-center justify-center rounded-2xl border border-white/20 px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50"
               [class.bg-emerald-400]="state() === 'camera-ready' || state() === 'starting-camera'"
-              [class.text-slate-950]="state() === 'camera-ready' || state() === 'starting-camera'"
+              [class.text-emerald-950]="state() === 'camera-ready' || state() === 'starting-camera'"
               [class.bg-white/10]="state() !== 'camera-ready' && state() !== 'starting-camera'"
               [class.text-white]="state() !== 'camera-ready' && state() !== 'starting-camera'"
               [class.hover:bg-white/15]="state() !== 'camera-ready' && state() !== 'starting-camera'"
@@ -132,7 +137,7 @@
             </button>
 
             <label
-              class="inline-flex cursor-pointer items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/15 disabled:cursor-not-allowed"
+              class="inline-flex cursor-pointer items-center justify-center rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/15 disabled:cursor-not-allowed"
               [class.pointer-events-none]="!storageConfigured()" [class.opacity-50]="!storageConfigured()">
               Upload image
               <input type="file" accept="image/*" class="sr-only" (change)="onFileSelected($event)"
@@ -144,14 +149,14 @@
 
           @if (!session()) {
           <div
-            class="mt-5 rounded-[1.5rem] border border-dashed border-slate-300 bg-white/70 px-4 py-8 text-center text-sm leading-6 text-slate-500">
-            Capture a frame or upload a label image to populate the extraction panel.
+            class="mt-4 rounded-2xl border border-dashed border-emerald-200 bg-emerald-50/60 px-4 py-4 text-center text-sm leading-6 text-emerald-900/75">
+            Capture a frame or upload a label image to see the extracted details.
           </div>
           }
 
           <div class="mt-4 flex gap-3 justify-end">
             <button type="button"
-              class="inline-flex items-center justify-center rounded-2xl bg-emerald-400 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:bg-slate-500 disabled:text-slate-200"
+              class="inline-flex items-center justify-center rounded-2xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:shadow-none"
               (click)="saveScan()" [disabled]="!canSave()">
               Save result
             </button>
@@ -180,9 +185,14 @@
 
       </section>
 
-      <aside class="flex flex-col gap-6">
+      <aside class="flex min-w-0 flex-col gap-6">
         <section
-          class="glass-panel rounded-[2rem] border border-white/70 p-5 shadow-[0_20px_80px_rgba(15,23,42,0.08)] sm:p-6">
+          class="glass-panel flex min-h-full flex-col rounded-[2rem] border border-emerald-100 bg-white/90 p-5 shadow-[0_16px_50px_rgba(20,83,45,0.07)] sm:p-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.24em] text-emerald-700">Extraction</p>
+            <h2 class="mt-2 text-xl font-semibold tracking-tight text-slate-950">Scan details</h2>
+            <p class="mt-1 text-sm text-slate-600">Information recognized from your label.</p>
+          </div>
 
           @if (session(); as activeSession) {
           <div class="mt-5 space-y-5">
@@ -217,7 +227,7 @@
                 @if (activeSession.result.numbers.length > 0) {
                 @for (value of activeSession.result.numbers; track value + $index) {
                 <span
-                  class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-sm font-semibold text-orange-700">
+                  class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800">
                   {{ value }}
                 </span>
                 }
@@ -250,6 +260,14 @@
               </div>
             </div>
           </div>
+          } @else {
+          <div class="mt-5 flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-200 bg-emerald-50/60 px-6 py-10 text-center">
+            <span class="text-4xl" aria-hidden="true">⌁</span>
+            <h3 class="mt-4 text-base font-semibold text-slate-900">Your results will appear here</h3>
+            <p class="mt-2 max-w-xs text-sm leading-6 text-slate-600">
+              Start a scan or upload a product label to see its recognized text and key details.
+            </p>
+          </div>
           }
         </section>
 
@@ -260,10 +278,10 @@
 
     @if (!dropboxConfigured() || settingsOpen()) {
     <section id="dropbox-settings-panel"
-      class="glass-panel rounded-[2rem] border border-white/70 p-5 shadow-[0_20px_80px_rgba(15,23,42,0.08)] sm:p-6">
+      class="glass-panel rounded-[2rem] border border-emerald-100 bg-white/90 p-5 shadow-[0_16px_50px_rgba(20,83,45,0.07)] sm:p-6">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.3em] text-sky-700">Settings</p>
+          <p class="text-xs font-bold uppercase tracking-[0.24em] text-emerald-700">Settings</p>
           <h2 class="mt-2 text-2xl font-semibold text-slate-950">Dropbox token on this device</h2>
           <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
             Paste your Dropbox access token here. It is saved only in this browser's local storage and is not baked into
@@ -283,13 +301,13 @@
         <label class="block min-w-0">
           <span class="sr-only">Dropbox access token</span>
           <input #dropboxTokenInput type="password" autocomplete="off" spellcheck="false"
-            class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-200"
+            class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200"
             [value]="dropboxTokenDraft()" (input)="onDropboxTokenInput(dropboxTokenInput.value)"
             placeholder="Paste your Dropbox access token" />
         </label>
 
         <button type="button"
-          class="inline-flex items-center justify-center rounded-2xl border-2 border-transparent bg-sky-400 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+          class="inline-flex items-center justify-center rounded-2xl border-2 border-transparent bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
           [class.token-save-attention]="tokenDraftEmpty()" (click)="saveDropboxToken()">
           Save token
         </button>
@@ -305,9 +323,9 @@
     }
 
     <section
-      class="glass-panel rounded-[2rem] border border-white/70 p-5 shadow-[0_20px_80px_rgba(15,23,42,0.08)] sm:p-6">
-      <div class="rounded-[1.5rem] border border-slate-200 bg-white/75 p-4">
-        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">Storage contract</p>
+      class="glass-panel rounded-[2rem] border border-emerald-100 bg-white/90 p-5 shadow-[0_16px_50px_rgba(20,83,45,0.07)] sm:p-6">
+      <div class="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-800">Storage contract</p>
         <p class="mt-2 text-base font-semibold text-slate-900">{{ storageName }} via injection token</p>
         <p class="mt-2 text-sm leading-6 text-slate-600">
           Replace the provider later without changing the scanner UI. Add a token in the settings panel to enable

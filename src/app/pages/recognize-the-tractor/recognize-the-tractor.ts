@@ -9,6 +9,10 @@ export interface Tractor {
   readonly model: string;
   readonly years: string;
   readonly image: string;
+  readonly imageSource?: string;
+  readonly imageCredit?: string;
+  readonly imageLicense?: string;
+  readonly imageLicenseUrl?: string;
 }
 
 @Component({

@@ -12,16 +12,17 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(22, 101, 52, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 101, 52, 0.045) 1px, transparent 1px);
   background-position: center;
-  background-size: 28px 28px;
+  background-size: 32px 32px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 88%);
   pointer-events: none;
+  z-index: -1;
 }
 
 .glass-panel {
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(14px);
 }
 
 .preview-overlay {
@@ -89,12 +90,4 @@
 .capture-area-disabled label,
 .capture-area-disabled input {
   pointer-events: none;
-}
-
-.scan-shell [class*='rounded-'] {
-  border-radius: 0.5rem;
-}
-
-.scan-shell [class*='rounded-full'] {
-  border-radius: 9999px;
 }

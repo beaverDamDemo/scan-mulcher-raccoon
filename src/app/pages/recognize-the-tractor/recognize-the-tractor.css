@@ -22,10 +22,18 @@
 
 .tractor-card {
   overflow: hidden;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d5e5d9;
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 28px rgb(20 83 45 / 8%);
+  transition:
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.tractor-card:hover {
+  box-shadow: 0 16px 36px rgb(20 83 45 / 14%);
+  transform: translateY(-2px);
 }
 
 .tractor-card img {
@@ -33,7 +41,31 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: #e2e8f0;
+  background: #e8f2ea;
+}
+
+.tractor-card-placeholder {
+  display: flex;
+  aspect-ratio: 4 / 3;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background:
+    radial-gradient(circle at 50% 25%, rgb(255 255 255 / 70%), transparent 48%),
+    linear-gradient(145deg, #edf5ef, #dcebe0);
+  color: #52705b;
+}
+
+.tractor-card-placeholder span {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.tractor-card-placeholder p {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .tractor-card-content {
@@ -47,6 +79,7 @@
 }
 
 .tractor-brand {
+  color: #166534;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -56,4 +89,30 @@
 .tractor-card h2 {
   margin: 4px 0;
   font-size: 1.25rem;
+}
+
+.tractor-credit {
+  margin: 0.85rem 0 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid #e5eee7;
+  color: #64746a;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.tractor-credit a {
+  color: #166534;
+  text-decoration: underline;
+  text-decoration-color: #9ac5a5;
+  text-underline-offset: 2px;
+}
+
+.tractor-credit a:hover {
+  color: #14532d;
+}
+
+.tractor-credit a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #15803d;
+  outline-offset: 2px;
 }
