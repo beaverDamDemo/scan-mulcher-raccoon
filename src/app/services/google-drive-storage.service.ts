@@ -3,12 +3,6 @@ import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { GoogleDriveAuthService } from './google-drive-auth.service';
 import { SaveScanPayload, SavedScanRecord, StorageProvider } from './storage-provider';
 
-declare global {
-  interface Window {
-    gapi?: any;
-  }
-}
-
 @Injectable({ providedIn: 'root' })
 export class GoogleDriveStorageService implements StorageProvider {
   readonly name = 'Google Drive';
@@ -28,10 +22,6 @@ export class GoogleDriveStorageService implements StorageProvider {
 
     if (!this.authService.isAuthenticated()) {
       throw new Error('Please sign in with Google to enable cloud saves.');
-    }
-
-    if (!window.gapi?.client?.drive) {
-      throw new Error('Google Drive API not initialized. Please try again.');
     }
 
     try {
@@ -74,16 +64,14 @@ export class GoogleDriveStorageService implements StorageProvider {
     const folderName = 'Scan Mulcher Goblin';
 
     // Search for existing folder
-    const response = await window.gapi.client.drive.files.list({
-      q: `name='${folderName}' and mimeType='application/vnd.google-apps.folder' and trashed=false`,
-      spaces: 'drive',
-      fields: 'files(id, name)',
-      pageSize: 1,
-    });
+    const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+      `name='${folderName}' and mimeType='application/vnd.google-apps.folder' and trashed=false`
+    )}&spaces=drive&fields=files(id,name)&pageSize=1`;
 
-    const files = response.result.files;
-    if (files && files.length > 0) {
-      return files[0].id;
+    const response = await this.makeAuthenticatedRequest(url);
+
+    if (response.files && response.files.length > 0) {
+      return response.files[0].id;
     }
 
     // Create new folder if it doesn't exist
@@ -92,16 +80,14 @@ export class GoogleDriveStorageService implements StorageProvider {
 
   private async getOrCreateFolder(parentId: string, folderName: string): Promise<string> {
     // Search for existing folder
-    const response = await window.gapi.client.drive.files.list({
-      q: `name='${folderName}' and mimeType='application/vnd.google-apps.folder' and '${parentId}' in parents and trashed=false`,
-      spaces: 'drive',
-      fields: 'files(id, name)',
-      pageSize: 1,
-    });
+    const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+      `name='${folderName}' and mimeType='application/vnd.google-apps.folder' and '${parentId}' in parents and trashed=false`
+    )}&spaces=drive&fields=files(id,name)&pageSize=1`;
 
-    const files = response.result.files;
-    if (files && files.length > 0) {
-      return files[0].id;
+    const response = await this.makeAuthenticatedRequest(url);
+
+    if (response.files && response.files.length > 0) {
+      return response.files[0].id;
     }
 
     // Create new folder
@@ -115,12 +101,18 @@ export class GoogleDriveStorageService implements StorageProvider {
       parents: [parentId],
     };
 
-    const response = await window.gapi.client.drive.files.create({
-      resource: fileMetadata,
-      fields: 'id',
-    });
+    const response = await this.makeAuthenticatedRequest(
+      'https://www.googleapis.com/drive/v3/files?fields=id',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(fileMetadata),
+      },
+    );
 
-    return response.result.id;
+    return response.id;
   }
 
   private async uploadFile(blob: Blob, fileName: string, parentId: string, mimeType: string): Promise<string> {
@@ -133,21 +125,36 @@ export class GoogleDriveStorageService implements StorageProvider {
     formData.append('metadata', new Blob([JSON.stringify(fileMetadata)], { type: 'application/json' }));
     formData.append('file', blob);
 
-    // Use multipart upload
-    const response = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${this.authService.getAccessToken()}`,
+    const response = await this.makeAuthenticatedRequest(
+      'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',
+      {
+        method: 'POST',
+        body: formData,
       },
-      body: formData,
+    );
+
+    return response.id;
+  }
+
+  private async makeAuthenticatedRequest(url: string, options?: RequestInit): Promise<any> {
+    const accessToken = this.authService.getAccessToken();
+    if (!accessToken) {
+      throw new Error('No access token available. Please sign in with Google.');
+    }
+
+    const headers = new Headers(options?.headers || {});
+    headers.set('Authorization', `Bearer ${accessToken}`);
+
+    const response = await fetch(url, {
+      ...options,
+      headers,
     });
 
     if (!response.ok) {
       const errorText = await response.text();
-      throw new Error(`Upload failed (${response.status}): ${errorText}`);
+      throw new Error(`Google Drive API error (${response.status}): ${errorText}`);
     }
 
-    const result = await response.json();
-    return result.id;
+    return response.json();
   }
 }

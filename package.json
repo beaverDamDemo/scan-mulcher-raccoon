@@ -7,6 +7,7 @@
     "start:dev": "ng serve --host 0.0.0.0 --allowed-hosts=true",
     "start:phone": "ng serve --host 0.0.0.0 --allowed-hosts=true",
     "dev": "ng serve --host 0.0.0.0 --allowed-hosts=true",
+    "prebuild": "node scripts/update-build-info.js",
     "build": "ng build",
     "tunnel": "\"C:\\Program Files (x86)\\cloudflared\\cloudflared.exe\" tunnel --url http://localhost:4200",
     "watch": "ng build --watch --configuration development",
