@@ -91,3 +91,32 @@
 .capture-area-disabled input {
   pointer-events: none;
 }
+
+/* Enhanced button styling for all buttons */
+button {
+  position: relative;
+  overflow: hidden;
+  transition: all 200ms ease;
+}
+
+button:not(.site-button)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 600ms ease;
+  pointer-events: none;
+}
+
+button:not(.site-button):hover:not(:disabled)::before {
+  transform: translateX(100%);
+}
+
+button:not(.site-button):hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+button:not(.site-button):active:not(:disabled) {
+  transform: translateY(0);
+}

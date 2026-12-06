@@ -49,8 +49,8 @@
               </p>
               <button type="button"
                 class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-white text-base text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-50"
-                aria-label="Toggle token settings" aria-controls="dropbox-settings-panel"
-                [attr.aria-expanded]="!dropboxConfigured() || settingsOpen()" (click)="toggleSettingsOpen()">
+                aria-label="Toggle authentication settings" aria-controls="google-auth-panel"
+                [attr.aria-expanded]="!storageConfigured() || settingsOpen()" (click)="toggleSettingsOpen()">
                 ⚙
               </button>
             </div>
@@ -105,7 +105,7 @@
               class="capture-disabled-overlay absolute inset-0 z-20 flex items-center justify-center px-6 text-center">
               <p
                 class="rounded-lg border border-amber-200/60 bg-slate-950/85 px-4 py-3 text-sm font-semibold text-amber-200">
-                🔒 Add and save a Dropbox token in Settings to enable capture.
+                🔒 Sign in with Google in Settings to enable capture and save.
               </p>
             </div>
             }
@@ -276,47 +276,62 @@
 
     </div>
 
-    @if (!dropboxConfigured() || settingsOpen()) {
-    <section id="dropbox-settings-panel"
+    @if (!storageConfigured() || settingsOpen()) {
+    <section id="google-auth-panel"
       class="glass-panel rounded-[2rem] border border-emerald-100 bg-white/90 p-5 shadow-[0_16px_50px_rgba(20,83,45,0.07)] sm:p-6">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p class="text-xs font-bold uppercase tracking-[0.24em] text-emerald-700">Settings</p>
-          <h2 class="mt-2 text-2xl font-semibold text-slate-950">Dropbox token on this device</h2>
+          <h2 class="mt-2 text-2xl font-semibold text-slate-950">Google Drive authentication</h2>
           <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-            Paste your Dropbox access token here. It is saved only in this browser's local storage and is not baked into
-            the app or deployment.
+            Sign in with your Google account to save scans directly to your Google Drive. Your account information is used only to authenticate and store files securely.
           </p>
         </div>
 
         <div class="flex flex-col gap-2 sm:items-end">
-          <div class="rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-600"
-            [class.status-success]="dropboxConfigured()" [class.status-danger]="!dropboxConfigured()">
-            {{ dropboxTokenStatus() }}
+          @if (googleAuthService.error()) {
+          <div class="rounded-2xl border border-red-200 bg-red-50/80 px-4 py-3 text-sm text-red-700">
+            {{ googleAuthService.error() }}
           </div>
+          } @else {
+          <div class="rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-600"
+            [class.status-success]="storageConfigured()" [class.status-danger]="!storageConfigured()">
+            {{ googleAuthStatus() }}
+          </div>
+          }
         </div>
       </div>
 
-      <div class="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-start">
-        <label class="block min-w-0">
-          <span class="sr-only">Dropbox access token</span>
-          <input #dropboxTokenInput type="password" autocomplete="off" spellcheck="false"
-            class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200"
-            [value]="dropboxTokenDraft()" (input)="onDropboxTokenInput(dropboxTokenInput.value)"
-            placeholder="Paste your Dropbox access token" />
-        </label>
-
+      <div class="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center">
+        @if (!storageConfigured()) {
         <button type="button"
-          class="inline-flex items-center justify-center rounded-2xl border-2 border-transparent bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
-          [class.token-save-attention]="tokenDraftEmpty()" (click)="saveDropboxToken()">
-          Save token
+          class="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-transparent bg-emerald-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+          (click)="signInWithGoogle()"
+          [disabled]="googleAuthService.error() !== null">
+          <span>🔐</span>
+          <span>Sign in with Google</span>
         </button>
-
-        <button type="button"
-          class="token-clear-danger inline-flex items-center justify-center rounded-2xl border px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40"
-          [disabled]="!dropboxConfigured()" (click)="clearDropboxToken()">
-          Clear token
-        </button>
+        } @else {
+        <div class="flex items-center gap-4">
+          @let user = googleAuthenticatedUser();
+          @if (user) {
+          <div class="flex items-center gap-3">
+            @if (user.image) {
+            <img [src]="user.image" [alt]="user.name" class="h-10 w-10 rounded-full border border-emerald-200" />
+            }
+            <div class="text-sm">
+              <p class="font-semibold text-slate-900">{{ user.name }}</p>
+              <p class="text-xs text-slate-600">{{ user.email }}</p>
+            </div>
+          </div>
+          }
+          <button type="button"
+            class="inline-flex items-center justify-center rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
+            (click)="signOutGoogle()">
+            Sign out
+          </button>
+        </div>
+        }
       </div>
 
     </section>

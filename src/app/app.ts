@@ -13,7 +13,7 @@ import {
 import { PageHeader } from './components/page-header/page-header';
 import { ScanRecord } from './models/scan-record';
 import { OcrResult, OcrService } from './services/ocr.service';
-import { DropboxTokenStoreService } from './services/dropbox-token-store.service';
+import { GoogleDriveAuthService } from './services/google-drive-auth.service';
 import { STORAGE_PROVIDER, SavedScanRecord } from './services/storage-provider';
 
 type ScanState =
@@ -47,7 +47,7 @@ export class App {
   private readonly ocrService = inject(OcrService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly storageProvider = inject(STORAGE_PROVIDER);
-  private readonly tokenStore = inject(DropboxTokenStoreService);
+  protected readonly googleAuthService = inject(GoogleDriveAuthService);
 
   private mediaStream: MediaStream | null = null;
   private previewUrl: string | null = null;
@@ -55,23 +55,21 @@ export class App {
   protected readonly videoElement = viewChild<ElementRef<HTMLVideoElement>>('videoElement');
   protected readonly title = 'Scan Mulcher Goblin';
   protected readonly isBrowser = isPlatformBrowser(this.platformId);
-  protected readonly dropboxTokenDraft = signal(this.tokenStore.getToken());
   protected readonly state = signal<ScanState>('idle');
   protected readonly errorMessage = signal('');
   protected readonly savedRecord = signal<SavedScanRecord | null>(null);
   protected readonly session = signal<ScanSession | null>(null);
-  protected readonly settingsOpen = signal(!this.tokenStore.hasToken());
+  protected readonly settingsOpen = signal(!this.googleAuthService.isAuthenticated());
   protected readonly storageName = this.storageProvider.name;
   protected readonly cameraSupported =
     this.isBrowser && typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia;
   protected readonly busy = computed(() => ['starting-camera', 'recognizing', 'saving'].includes(this.state()));
   protected readonly previewImageUrl = computed(() => this.session()?.previewUrl ?? '');
-  protected readonly storageConfigured = computed(() => this.storageProvider.isConfigured());
-  protected readonly dropboxConfigured = computed(() => this.tokenStore.hasToken());
+  protected readonly storageConfigured = computed(() => this.googleAuthService.isAuthenticated());
+  protected readonly googleAuthenticatedUser = computed(() => this.googleAuthService.user());
   protected readonly canSave = computed(() => !!this.session() && this.storageConfigured() && !this.busy());
-  protected readonly tokenDraftEmpty = computed(() => this.dropboxTokenDraft().trim().length === 0);
-  protected readonly dropboxTokenStatus = computed(() =>
-    this.dropboxConfigured() ? 'Stored locally' : 'No token saved',
+  protected readonly googleAuthStatus = computed(() =>
+    this.googleAuthService.isAuthenticated() ? `Signed in as ${this.googleAuthenticatedUser()?.email}` : 'Not signed in',
   );
   protected readonly statusMessage = computed(() => {
     switch (this.state()) {
@@ -227,8 +225,8 @@ export class App {
       return;
     }
 
-    if (!this.storageProvider.isConfigured()) {
-      this.handleError('Add a Dropbox access token in the settings panel to enable saving.');
+    if (!this.storageConfigured()) {
+      this.handleError('Sign in with Google in the settings panel to enable saving.');
       return;
     }
 
@@ -262,23 +260,23 @@ export class App {
     return `${Math.round(confidence)}%`;
   }
 
-  protected onDropboxTokenInput(value: string): void {
-    this.dropboxTokenDraft.set(value);
-  }
-
-  protected saveDropboxToken(): void {
-    this.tokenStore.setToken(this.dropboxTokenDraft());
-    this.dropboxTokenDraft.set(this.tokenStore.getToken());
-
-    if (this.tokenStore.hasToken()) {
+  protected async signInWithGoogle(): Promise<void> {
+    try {
+      this.errorMessage.set('');
+      await this.googleAuthService.signIn();
       this.settingsOpen.set(false);
+    } catch (error: unknown) {
+      this.handleError('Failed to sign in with Google.', error);
     }
   }
 
-  protected clearDropboxToken(): void {
-    this.tokenStore.clearToken();
-    this.dropboxTokenDraft.set('');
-    this.settingsOpen.set(true);
+  protected async signOutGoogle(): Promise<void> {
+    try {
+      await this.googleAuthService.signOut();
+      this.settingsOpen.set(true);
+    } catch (error: unknown) {
+      this.handleError('Failed to sign out.', error);
+    }
   }
 
   protected toggleSettingsOpen(): void {

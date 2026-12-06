@@ -21,10 +21,15 @@ export const routes: Routes = [
   {
     path: 'recognize-the-tractor',
     loadComponent: () =>
-      import('./pages/recognize-the-tractor/recognize-the-tractor').then((module) => module.RecognizeTheTractor),
+      import('./pages/recognize-the-tractor/tractor-game').then((module) => module.TractorGame),
   },
   {
     path: 'riconosci-trattori',
+    loadComponent: () =>
+      import('./pages/recognize-the-tractor/tractor-game').then((module) => module.TractorGame),
+  },
+  {
+    path: 'riconosci-trattori-lista',
     loadComponent: () =>
       import('./pages/recognize-the-tractor/recognize-the-tractor').then((module) => module.RecognizeTheTractor),
   },

@@ -18,7 +18,7 @@ export interface SavedScanRecord {
 
 export interface StorageProvider {
   readonly name: string;
-  isConfigured(): boolean;
+  isConfigured(): boolean | Promise<boolean>;
   saveScan(payload: SaveScanPayload): Promise<SavedScanRecord>;
 }
 

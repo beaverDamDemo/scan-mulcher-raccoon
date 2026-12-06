@@ -1,0 +1,71 @@
+<app-page-header [title]="'Tractor Game'" [backLink]="'/'"></app-page-header>
+
+<div class="page tractor-game-container">
+  <div *ngIf="gameState$() as state" class="game-wrapper">
+    <!-- Game Header with Score -->
+    <header class="game-header">
+      <h2>🚜 Tractor Recognition Game</h2>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value">{{ score() }}/{{ answered() }}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Accuracy</span>
+          <span class="stat-value">{{ accuracy() }}%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Game Area -->
+    <div class="game-area">
+      <!-- Current Tractor Image -->
+      <div class="image-container" [class.shake]="state.feedback === 'incorrect'">
+        <img
+          [src]="state.currentTractor.image"
+          [alt]="'Identify: ' + state.currentTractor.brand + ' ' + state.currentTractor.model"
+          class="tractor-image"
+        />
+        <div *ngIf="state.feedback" class="feedback" [class]="state.feedback">
+          <span *ngIf="state.feedback === 'correct'" class="feedback-icon">✓</span>
+          <span *ngIf="state.feedback === 'incorrect'" class="feedback-icon">✗</span>
+          <p *ngIf="state.feedback === 'correct'" class="feedback-text">Correct!</p>
+          <p *ngIf="state.feedback === 'incorrect'" class="feedback-text">
+            It was {{ getTractorLabel(state.currentTractor) }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Question Text -->
+      <div class="question">
+        <p>What tractor is this?</p>
+      </div>
+
+      <!-- Options Grid -->
+      <div class="options-grid">
+        <button
+          *ngFor="let option of state.options"
+          (click)="selectOption(option)"
+          [disabled]="state.feedback !== null"
+          class="option-button"
+          [class.selected]="state.feedback && option.id === state.currentTractor.id"
+          [class.wrong]="state.feedback === 'incorrect' && option.id === state.currentTractor.id"
+          [attr.aria-pressed]="state.feedback && option.id === state.currentTractor.id"
+        >
+          <span class="option-brand">{{ option.brand }}</span>
+          <span class="option-model">{{ option.model }}</span>
+        </button>
+      </div>
+
+      <!-- Restart Button -->
+      <button (click)="restartGame()" class="restart-button">
+        🔄 Start Over
+      </button>
+
+      <!-- Browse Gallery Link -->
+      <a [routerLink]="'/riconosci-trattori-lista'" class="gallery-link">
+        📋 Browse all tractors
+      </a>
+    </div>
+  </div>
+</div>

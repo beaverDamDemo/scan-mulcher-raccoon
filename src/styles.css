@@ -34,7 +34,6 @@ body {
   color: #14532d;
 }
 
-/* Shared button styles */
 .btn {
   padding: 0.5rem 0.9rem;
   border: 1px solid transparent;
@@ -42,6 +41,19 @@ body {
   cursor: pointer;
   font-size: 0.875rem;
   font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  transition: all 150ms ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: translateX(-100%);
+  transition: transform 600ms ease;
+  pointer-events: none;
 }
 
 .btn:focus-visible {
@@ -60,17 +72,37 @@ body {
   color: #334155;
 }
 
-.btn--secondary:hover {
+.btn--secondary:hover:not(:disabled) {
   background: #f1f5f9;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn--secondary:hover:not(:disabled)::before {
+  transform: translateX(100%);
+}
+
+.btn--secondary:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .btn--primary {
-  background: var(--ui-brand-700);
+  background: #047857;
   color: #fff;
 }
 
 .btn--primary:hover:not(:disabled) {
   background: #065f46;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(4, 120, 87, 0.3);
+}
+
+.btn--primary:hover:not(:disabled)::before {
+  transform: translateX(100%);
+}
+
+.btn--primary:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .btn--danger {
@@ -80,6 +112,16 @@ body {
 
 .btn--danger:hover:not(:disabled) {
   background: #991b1b;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.3);
+}
+
+.btn--danger:hover:not(:disabled)::before {
+  transform: translateX(100%);
+}
+
+.btn--danger:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 /* Warning styles for enabled 'Cancella' buttons */
